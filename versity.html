@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHub | Purple Edition | Event & Club Management Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b5cf6;      /* vibrant purple */
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --secondary: #c084fc;
+            --secondary-light: #e9d5ff;
+            --accent: #a855f7;
+            --dark: #1e1b2e;
+            --darker: #0f0c1a;
+            --light: #faf9fe;
+            --gray: #6c6a7a;
+            --success: #8b5cf6;
+            --danger: #f43f5e;
+            --warning: #fbbf24;
+            --gradient: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            --gradient-hover: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            --gradient-soft: linear-gradient(145deg, #f3e8ff 0%, #ede9fe 100%);
+            --shadow-sm: 0 2px 6px rgba(139, 92, 246, 0.08);
+            --shadow-md: 0 8px 22px rgba(139, 92, 246, 0.12);
+            --shadow-lg: 0 15px 30px rgba(139, 92, 246, 0.15);
+            --shadow-xl: 0 25px 40px rgba(139, 92, 246, 0.18);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(250, 249, 254, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            transition: all 0.2s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .logo span .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .login-btn, .register-btn {
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .login-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .register-btn {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            box-shadow: 0 2px 8px rgba(139,92,246,0.2);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.98);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section - purple tones */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(125deg, #f5f0ff 0%, #e9e4fd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7rem 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            color: var(--dark);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(139, 92, 246, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139,92,246,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(250,245,255,0.85);
+            backdrop-filter: blur(5px);
+            padding: 1.2rem 2rem;
+            border-radius: 48px;
+            min-width: 140px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Events & Clubs */
+        .events, .clubs, .gallery {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.12);
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .event-card, .club-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .event-card:hover, .club-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .event-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-date {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+        }
+
+        .date-card {
+            background: var(--gradient);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 18px;
+            text-align: center;
+            min-width: 65px;
+            font-weight: 700;
+        }
+
+        .event-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(109, 40, 217, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .event-card:hover .event-overlay {
+            opacity: 1;
+        }
+
+        .quick-view {
+            padding: 8px 20px;
+            background: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .event-info, .club-card {
+            padding: 24px;
+        }
+
+        .event-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 92, 246, 0.12);
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .event-info h3, .club-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .register-event, .join-club {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .register-event:hover, .join-club:hover {
+            gap: 14px;
+            filter: brightness(0.97);
+        }
+
+        .view-all-btn {
+            padding: 12px 32px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .view-all-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Clubs specific */
+        .clubs {
+            background: var(--gradient-soft);
+        }
+
+        .club-card {
+            text-align: center;
+        }
+
+        .club-icon {
+            width: 85px;
+            height: 85px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .club-icon i {
+            font-size: 2.4rem;
+            color: white;
+        }
+
+        .club-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 18px 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .club-progress {
+            height: 6px;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 8px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            border-radius: 28px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.02);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(109, 40, 217, 0.88), transparent);
+            padding: 20px;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: #e2e0f0;
+        }
+
+        .footer-content {
+            padding: 70px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            color: #b9b5d6;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            background: rgba(168, 85, 247, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #d9c8ff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin: 12px 0;
+        }
+
+        .footer-section ul li a {
+            color: #b9b5d6;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: #b9b5d6;
+        }
+
+        .newsletter-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 32px;
+            background: rgba(168, 85, 247, 0.08);
+            border-radius: 40px;
+        }
+
+        .footer-newsletter {
+            display: flex;
+            max-width: 500px;
+            margin: 20px auto 0;
+            gap: 12px;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(168, 85, 247, 0.12);
+            color: white;
+        }
+
+        .footer-newsletter button {
+            padding: 12px 28px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            font-size: 0.85rem;
+            color: #b9b5d6;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            z-index: 999;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.92);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 8% auto;
+            width: 90%;
+            max-width: 440px;
+            border-radius: 44px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .close {
+            position: absolute;
+            right: 22px;
+            top: 18px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .modal-content form {
+            padding: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 48px;
+            border: 1px solid #e2ddf0;
+            border-radius: 60px;
+            font-size: 0.95rem;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding: 16px;
+            background: #f7f3ff;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons { display: none; }
+            .nav-links.show, .auth-buttons.show {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+            .menu-toggle { display: block; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-stats { flex-direction: column; align-items: center; }
+            .footer-newsletter { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-crown"></i></div>
+                <span>Campus<span class="highlight">Hub</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#clubs" class="nav-link">Clubs</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="login-btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="register-btn" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-gem"></i><span>Welcome to CampusHub</span></div>
+            <h1>Your Gateway to <span class="gradient-text">Campus Life</span></h1>
+            <p>Discover amazing events, join vibrant clubs, and make unforgettable memories</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="exploreEvents">Explore Events <i class="fas fa-arrow-right"></i></button>
+                <button class="btn-secondary" id="joinClub">Join a Club <i class="fas fa-users"></i></button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-number" data-count="52">52</div><p>Active Clubs</p></div>
+                <div class="stat"><div class="stat-number" data-count="210">210</div><p>Events Yearly</p></div>
+                <div class="stat"><div class="stat-number" data-count="5200">5200</div><p>Happy Students</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="events">
+        <div class="container">
+            <div class="section-header"><div class="section-tag"><i class="fas fa-calendar-alt"></i><span>Upcoming Events</span></div><h2>Don't Miss These <span class="gradient-text">Amazing Events</span></h2><p>Join the most exciting events on campus and make connections</p></div>
+            <div class="events-grid">
+                <div class="event-card"><div class="event-image"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop" alt="Tech Summit"><div class="event-date"><div class="date-card"><span class="day">25</span><span class="month">Apr</span></div></div><div class="event-overlay"><button class="quick-view">Quick View</button></div></div><div class="event-info"><div class="event-category"><i class="fas fa-laptop-code"></i><span>Technology</span></div><h3>Tech Innovation Summit</h3><div class="event-details"><div class="detail"><i class="fas fa-map-marker-alt"></i><span>Main Auditorium</span></div><div class="detail"><i class="fas fa-clock"></i><span>10:00 AM - 4:00 PM</span></div></div><button class="register-event">Register Now <i class="fas fa-arrow-right"></i></button></div></div>
+                <div class="event-card"><div class="event-image"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=250&fit=crop" alt="Cultural Fest"><div class="event-date"><div class="date-card"><span class="day">30</span><span class="month">Apr</span></div></div><div class="event-overlay"><button class="quick-view">Quick View</button></div></div><div class="event-info"><div class="event-category"><i class="fas fa-music"></i><span>Cultural</span></div><h3>Annual Cultural Festival</h3><div class="event-details"><div class="detail"><i class="fas fa-map-marker-alt"></i><span>University Ground</span></div><div class="detail"><i class="fas fa-clock"></i><span>9:00 AM - 9:00 PM</span></div></div><button class="register-event">Register Now <i class="fas fa-arrow-right"></i></button></div></div>
+                <div class="event-card"><div class="event-image"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=250&fit=crop" alt="Sports Meet"><div class="event-date"><div class="date-card"><span class="day">05</span><span class="month">May</span></div></div><div class="event-overlay"><button class="quick-view">Quick View</button></div></div><div class="event-info"><div class="event-category"><i class="fas fa-futbol"></i><span>Sports</span></div><h3>Inter-College Sports Meet</h3><div class="event-details"><div class="detail"><i class="fas fa-map-marker-alt"></i><span>Sports Complex</span></div><div class="detail"><i class="fas fa-clock"></i><span>8:00 AM - 6:00 PM</span></div></div><button class="register-event">Register Now <i class="fas fa-arrow-right"></i></button></div></div>
+            </div>
+            <div class="view-all"><button class="view-all-btn">View All Events <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+    </section>
+
+    <section id="clubs" class="clubs">
+        <div class="container">
+            <div class="section-header"><div class="section-tag"><i class="fas fa-users"></i><span>Our Clubs</span></div><h2>Find Your <span class="gradient-text">Community</span></h2><p>Join clubs that match your interests and passion</p></div>
+            <div class="clubs-grid">
+                <div class="club-card"><div class="club-icon"><i class="fas fa-code"></i></div><h3>Coding Club</h3><p>Learn programming, build projects & hackathons</p><div class="club-stats"><span><i class="fas fa-users"></i> 350</span><span><i class="fas fa-calendar"></i> Weekly</span></div><div class="club-progress"><div class="progress-bar" style="width:85%"></div></div><button class="join-club">Join Club <i class="fas fa-arrow-right"></i></button></div>
+                <div class="club-card"><div class="club-icon"><i class="fas fa-music"></i></div><h3>Music Club</h3><p>Express yourself through music & performances</p><div class="club-stats"><span><i class="fas fa-users"></i> 280</span><span><i class="fas fa-calendar"></i> Bi-weekly</span></div><div class="club-progress"><div class="progress-bar" style="width:70%"></div></div><button class="join-club">Join Club <i class="fas fa-arrow-right"></i></button></div>
+                <div class="club-card"><div class="club-icon"><i class="fas fa-dumbbell"></i></div><h3>Sports Club</h3><p>Stay fit, play tournaments, represent university</p><div class="club-stats"><span><i class="fas fa-users"></i> 450</span><span><i class="fas fa-calendar"></i> Daily</span></div><div class="club-progress"><div class="progress-bar" style="width:90%"></div></div><button class="join-club">Join Club <i class="fas fa-arrow-right"></i></button></div>
+                <div class="club-card"><div class="club-icon"><i class="fas fa-paintbrush"></i></div><h3>Art Club</h3><p>Unleash creativity through painting & digital art</p><div class="club-stats"><span><i class="fas fa-users"></i> 180</span><span><i class="fas fa-calendar"></i> Weekly</span></div><div class="club-progress"><div class="progress-bar" style="width:65%"></div></div><button class="join-club">Join Club <i class="fas fa-arrow-right"></i></button></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header"><div class="section-tag"><i class="fas fa-images"></i><span>Campus Moments</span></div><h2>Our <span class="gradient-text">Gallery</span></h2><p>Capturing the best moments of campus life</p></div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=280&fit=crop" alt="Gallery1"><div class="gallery-overlay"><i class="fas fa-search-plus"></i><h4>Tech Conference</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=280&fit=crop" alt="Gallery2"><div class="gallery-overlay"><i class="fas fa-search-plus"></i><h4>Cultural Festival</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=280&fit=crop" alt="Gallery3"><div class="gallery-overlay"><i class="fas fa-search-plus"></i><h4>Sports Day</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=280&fit=crop" alt="Gallery4"><div class="gallery-overlay"><i class="fas fa-search-plus"></i><h4>Graduation</h4></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="footer-content container">
+            <div class="footer-grid">
+                <div class="footer-section"><div class="footer-logo"><div class="logo-icon"><i class="fas fa-crown"></i></div><h3>Campus<span class="highlight">Hub</span></h3></div><p>Connecting students through events and clubs since 2024. Join us and be part of something amazing!</p><div class="social-links"><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a></div></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="#events"><i class="fas fa-chevron-right"></i> Events</a></li><li><a href="#clubs"><i class="fas fa-chevron-right"></i> Clubs</a></li><li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li></ul></div>
+                <div class="footer-section"><h4>Contact Info</h4><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>123 University Avenue, Campus Main</span></div><div class="contact-item"><i class="fas fa-envelope"></i><span>info@campushub.com</span></div><div class="contact-item"><i class="fas fa-phone-alt"></i><span>+123 456 7890</span></div></div>
+            </div>
+            <div class="newsletter-section"><h4>Subscribe to Our Newsletter</h4><form class="footer-newsletter" id="newsletterForm"><input type="email" placeholder="Enter your email address" required><button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button></form></div>
+            <div class="footer-bottom"><p>© 2025 CampusHub. All rights reserved. | Purple Edition</p><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <div id="loginModal" class="modal"><div class="modal-content"><span class="close">&times;</span><div class="modal-header"><i class="fas fa-crown"></i><h2>Welcome Back!</h2><p>Login to your account</p></div><form id="loginForm"><div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Email Address" required></div><div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Password" required></div><button type="submit" class="modal-btn">Login</button></form><div class="modal-footer"><p>Don't have an account? <a href="#" id="showRegister">Register here</a></p></div></div></div>
+
+    <script>
+        // Smooth interactions, minimal animations
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 30) navbar.style.background = 'rgba(250,249,254,0.98)';
+            else navbar.style.background = 'rgba(250,249,254,0.96)';
+            const backBtn = document.getElementById('backToTop');
+            if (window.scrollY > 400) backBtn.classList.add('show');
+            else backBtn.classList.remove('show');
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        const stats = document.querySelectorAll('.stat-number');
+        const animateStats = () => {
+            stats.forEach(stat => {
+                const final = parseInt(stat.getAttribute('data-count'));
+                if(parseInt(stat.innerText) === final) return;
+                let curr = 0;
+                const update = () => {
+                    if(curr < final) { curr += Math.ceil(final/70); if(curr > final) curr = final; stat.innerText = curr; requestAnimationFrame(update); }
+                    else stat.innerText = final;
+                };
+                update();
+            });
+        };
+        const observer = new IntersectionObserver((entries) => { if(entries[0].isIntersecting) animateStats(); }, { threshold: 0.3 });
+        const heroStats = document.querySelector('.hero-stats');
+        if(heroStats) observer.observe(heroStats);
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinksMenu = document.querySelector('.nav-links');
+        const authButtons = document.querySelector('.auth-buttons');
+        menuToggle?.addEventListener('click', () => { navLinksMenu.classList.toggle('show'); authButtons.classList.toggle('show'); });
+        document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+        const modal = document.getElementById('loginModal');
+        document.getElementById('loginBtn')?.addEventListener('click', () => { modal.style.display = 'block'; document.body.style.overflow = 'hidden'; });
+        document.getElementById('registerBtn')?.addEventListener('click', () => { modal.style.display = 'block'; document.body.style.overflow = 'hidden'; });
+        document.querySelector('.close')?.addEventListener('click', () => { modal.style.display = 'none'; document.body.style.overflow = 'auto'; });
+        window.addEventListener('click', (e) => { if(e.target === modal) { modal.style.display = 'none'; document.body.style.overflow = 'auto'; } });
+        document.getElementById('loginForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('✨ Login successful! Welcome to the purple side.'); modal.style.display = 'none'; document.body.style.overflow = 'auto'; });
+        document.getElementById('showRegister')?.addEventListener('click', (e) => { e.preventDefault(); alert('💜 Registration coming soon — stay tuned!'); });
+        document.querySelectorAll('.register-event, .join-club').forEach(btn => btn.addEventListener('click', () => alert('🎉 Registration confirmed! Check your email for details.')));
+        document.getElementById('exploreEvents')?.addEventListener('click', () => document.querySelector('#events').scrollIntoView({ behavior:'smooth' }));
+        document.getElementById('joinClub')?.addEventListener('click', () => document.querySelector('#clubs').scrollIntoView({ behavior:'smooth' }));
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('📬 Thanks for subscribing! Purple updates incoming.'); e.target.reset(); });
+        document.querySelector('.view-all-btn')?.addEventListener('click', () => alert('🌟 More amazing events loading soon!'));
+        document.querySelectorAll('.quick-view, .gallery-item').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); alert('🔮 More details coming soon — stay curious!'); }));
+    </script>
+</body>
+</html>
